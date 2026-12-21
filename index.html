@@ -1,391 +1,324 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Formulário de Cadastro - WhatsApp</title>
-</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176c52">
+<title>Cadastro de Membro e Inscrição para Batismo</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  font-family: 'Segoe UI', sans-serif;
-  background-color: #f2f5f9;
-  margin: 0;
-  padding: 0 10px;
-}
-
-.container {
-  background-color: #ffffff;
-  max-width: 960px;
-  margin: 30px auto;
-  padding: 25px 20px;
-  border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-}
-
-h2 {
-  text-align: center;
-  color: #222;
-  margin-bottom: 30px;
-  font-size: 24px;
-}
-
-h3 {
-  color: #25D366;
-  margin-top: 30px;
-  margin-bottom: 15px;
-  border-left: 4px solid #25D366;
-  padding-left: 10px;
-  font-size: 18px;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-}
-
-label {
-  margin-bottom: 4px;
-  font-weight: 600;
-  color: #333;
-}
-
-input[type="text"],
-input[type="date"],
-input[type="email"],
-input[type="number"],
-select {
-  padding: 10px 12px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  font-size: 15px;
-  transition: border-color 0.3s;
-  width: 100%;
-}
-
-input:focus,
-select:focus {
-  border-color: #25D366;
-  outline: none;
-}
-
-.full-width {
-  grid-column: 1 / -1;
-}
-
-button {
-  margin-top: 30px;
-  width: 100%;
-  background-color: #25D366;
-  color: #fff;
-  font-size: 16px;
-  padding: 16px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-
-button:hover {
-  background-color: #128C7E;
-}
-
-/* Responsivo para telas menores que 768px */
-@media (max-width: 768px) {
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
-
-  h2 {
-    font-size: 22px;
-  }
-
-  h3 {
-    font-size: 17px;
-  }
-
-  button {
-    font-size: 15px;
-    padding: 14px;
-  }
-
-  label, input, select {
-    font-size: 15px;
-  }
-}
-
-/* Ajustes extras para telas muito pequenas (ex: 320px) */
-@media (max-width: 480px) {
-  .container {
-    padding: 20px 15px;
-  }
-}
-
-
-  </style>
-  
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#24342d;font-family:Segoe UI,Arial,sans-serif;line-height:1.45}
+main{max-width:920px;margin:28px auto;padding:0 16px 40px}.brand{display:flex;justify-content:center;align-items:center;margin:0 auto 18px}.brand img{max-height:110px;max-width:100%;object-fit:contain}
+.container{background:#fff;border:1px solid #dce5df;border-radius:16px;box-shadow:0 8px 30px #162b2110;overflow:hidden}
+header{background:#176c52;color:#fff;padding:26px 30px}h1{font-size:clamp(23px,4vw,32px);margin:0;line-height:1.2}header p{margin:8px 0 0;color:#e1f3e8;font-size:14px}
+form{padding:26px 30px}fieldset{border:0;margin:0;padding:0;min-width:0}fieldset+fieldset{margin-top:28px;padding-top:24px;border-top:1px solid #e0e8e2}legend{padding:0;color:#176c52;font-size:19px;font-weight:700}fieldset+fieldset legend{float:left;width:100%;margin-bottom:17px}fieldset+fieldset legend+*{clear:both}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;min-width:0;gap:6px}.full{grid-column:1/-1}
+label{font-size:14px;font-weight:600}input:not([type=radio]),select{width:100%;min-height:44px;border:1px solid #c5d2cb;border-radius:8px;font:inherit;color:inherit;padding:10px 12px;background:#fff}input:focus,select:focus{outline:3px solid #b2e0c6;outline-offset:1px;border-color:#176c52}input:disabled,select:disabled{background:#f0f2f1;color:#7c8780;cursor:not-allowed}
+.required{color:#a33d3d}.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.mode{position:relative;border:1px solid #c4d5ca;padding:16px;display:flex;align-items:flex-start;gap:9px;border-radius:10px;cursor:pointer;background:#fff}.mode:has(input:checked){border:2px solid #176c52;background:#e9f6ee;padding:15px}.mode input{accent-color:#176c52;margin:4px 0 0;flex-shrink:0}.mode strong{display:block;font-size:15px}.mode small{display:block;font-weight:400;color:#51645a;margin-top:3px}
+.note{font-size:13px;color:#51645a;margin:10px 0 0}.notice{padding:12px 14px;background:#edf4ef;border-left:3px solid #65a980;border-radius:6px;color:#355747;margin:0 0 15px;font-size:14px}
+[hidden]{display:none!important}.actions{border-top:1px solid #e0e8e2;margin-top:30px;padding-top:20px}button{width:100%;border:0;background:#176c52;color:white;font:inherit;font-weight:700;padding:15px;border-radius:9px;cursor:pointer}button:hover{background:#11503d}.secondary{background:#fff;color:#176c52;border:1px solid #9cbca9}.secondary:hover{background:#e9f6ee}.photo-layout{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start}.photo-preview{width:120px;aspect-ratio:3/4;background:#eef2ef;border:1px dashed #a9beaf;border-radius:8px;display:grid;place-items:center;color:#65736a;text-align:center;font-size:13px;overflow:hidden}.photo-preview img{width:100%;height:100%;object-fit:cover}.photo-controls{display:flex;flex-direction:column;gap:10px}.file-picker{display:block;padding:11px 12px;border:1px solid #96bca4;border-radius:8px;color:#176c52;cursor:pointer;text-align:center;background:#f1faf4}.file-picker:hover{background:#e0f1e5}.file-picker input{position:absolute;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;opacity:0}.file-picker:focus-within{outline:3px solid #b2e0c6}.photo-controls button{padding:10px;font-weight:600}.actions .grid{margin-bottom:16px}.actions button+button{margin-top:10px}.actions button:disabled{opacity:.55;cursor:not-allowed}.photo-tip{font-size:13px;color:#51645a;margin:0}.share-info{padding:12px 14px;background:#edf4ef;border-radius:8px;margin:12px 0;font-size:13px;color:#355747}@media(max-width:380px){.photo-layout{grid-template-columns:1fr}}button:focus-visible{outline:3px solid #83c6a4;outline-offset:3px}.status{margin:12px 0 0;font-size:14px;color:#a33d3d}
+@media(max-width:650px){main{margin:14px auto;padding:0 12px 26px}.brand img{max-height:82px}header,form{padding:20px 16px}.grid,.modes{grid-template-columns:1fr}.full{grid-column:auto}fieldset+fieldset{margin-top:23px;padding-top:20px}}
+</style>
+</head>
 <body>
-  <a href="" style="display: flex; justify-content: center; align-items: center;">
-    <img style="height: 20vh;" 
-         src="https://grcmlesydpcd.objectstorage.sa-saopaulo-1.oci.customer-oci.com/p/OQwcvnO-c63O08Gc2Kv4OTbJttj5ik60dguiDIyyQ0wuo5SWn-jHOLW9wNbylNqI/n/grcmlesydpcd/b/dtysppobjmntbkp01/o/media/doity/eventos/evento-214081-logo_organizador.jpeg" 
-         alt="Logo do Organizador">
-</a>
-    <div class="container">
-        <h2>Cadastro de Membro</h2>
-        <form id="formulario">
-      
-          <h3>Dados Pessoais</h3>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="cpf">CPF:*</label>
-              <input type="text" id="cpf" placeholder="Obrigatório" required />
-            </div>
-          <div class="form-group">
-              <label for="rg">Nº RG:</label>
-              <input type="text" id="rg" />
-            </div>
-           <div class="form-group">
-              <label for="tipoMembro">Tipo de Membro:*</label>
-              <input type="text" id="tipoMembro" placeholder="Obrigatório (Membro/Obreiro/Diacono/Presbitero)" required />
-            </div>
-            <div class="form-group">
-              <label for="nome">Nome:*</label>
-              <input type="text" id="nome" placeholder="Obrigatório" required />
-            </div>
-            <div class="form-group">
-              <label for="sobrenome">Sobrenome:*</label>
-              <input type="text" id="sobrenome" placeholder="Obrigatório" required />
-            </div>
-            <div class="form-group">
-              <label for="estadoCivil">Estado Civil:*</label>
-              <input type="text" id="estadoCivil" placeholder="Obrigatório" required />
-            </div>
-            <div class="form-group">
-              <label for="dataNascimento">Data Nascimento:*</label>
-              <input type="date" id="dataNascimento"  required />
-            </div>
-               <div class="form-group">
-              <label for="naturalidade">Naturalidade:*</label>
-              <input type="text" id="naturalidade" placeholder="Obrigatório" required />
-            </div>
-            <div class="form-group">
-                <label for="sexo">Sexo:*</label>
-                <select id="sexo" style="padding: 10px; border-radius: 5px; border: 1px solid #ccc;"  required>
-                  <option value="" disabled selected >Selecione</option>
-                  <option value="Masculino">Masculino</option>
-                  <option value="Feminino">Feminino</option>
-                </select>
-              </div>
-             <div class="form-group full-width">
-              <label for="dataCadastro">Data Cadastro:</label>
-              <input type="date" id="dataCadastro" value="2000-01-01" />
-            </div>
-          </div>
-      
-          <h3>Endereço</h3>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="cep">CEP:*</label>
-              <input style="padding: 10px; border-radius: 5px; border: 1px solid #ccc;" type="number" id="cep" required />
-            </div>
-            <div class="form-group">
-              <label for="endereco">Endereço:</label>
-              <input type="text" id="endereco" placeholder="Obrigatório" />
-            </div>
-            <div class="form-group">
-              <label for="numero">Nº:</label>
-              <input type="number" id="numero" style="padding: 10px; border-radius: 5px; border: 1px solid #ccc;" />
-            </div>
-            <div class="form-group">
-              <label for="bairro">Bairro:*</label>
-              <input type="text" id="bairro"  value="Pedra 90" required />
-            </div>
-            <div class="form-group">
-              <label for="municipio">Município:*</label>
-              <input type="text" id="municipio" value="Cuiabá" required />
-            </div>
-            <div class="form-group full-width">
-              <label for="complemento">Complemento:</label>
-              <input type="text" id="complemento" placeholder="Caso tenha" />
-            </div>
-          </div>
-      
-          <h3>Dados Ministeriais</h3>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="situacaoCadastral">Situação Cadastral:*</label>
-              <input type="text" id="situacaoCadastral" value="Ativo" required />
-            </div>
-            <div class="form-group">
-              <label for="situacaoMinisterial">Situação Ministerial:*</label>
-              <input type="text" id="situacaoMinisterial" required />
-            </div>
-            <div class="form-group">
-              <label for="cargo">Cargo:</label>
-              <input type="text" id="cargo" />
-            </div>
-            <div class="form-group">
-              <label for="municipioConversao">Município de Conversão:</label>
-              <input type="text" id="municipioConversao" placeholder="Obrigatório"/>
-            </div>
-            <div class="form-group">
-              <label for="dataConversao">Data da Conversão:</label>
-              <input type="date" id="dataConversao" placeholder="Obrigatório" />
-            </div>
-            <div class="form-group">
-              <label for="municipioBatismoAguas">Município de Batismo nas Águas:</label>
-              <input type="text" id="municipioBatismoAguas" placeholder="Obrigatório" />
-            </div>
-            <div class="form-group">
-              <label for="dataBatismo">Data do Batismo:</label>
-              <input type="date" id="dataBatismo" placeholder="Obrigatório" />
-            </div>
-            <div class="form-group">
-              <label for="dataBatismoEspSanto">Data do Batismo Esp. Santo:</label>
-              <input type="date" id="dataBatismoEspSanto" placeholder="Obrigatório" />
-            </div>
-            <div class="form-group">
-              <label for="municipioBatismoEspSanto">Município do Batismo Esp. Santo:</label>
-              <input type="text" id="municipioBatismoEspSanto" placeholder="Obrigatório" />
-            </div>
-            <!--<div class="form-group">
-              <label for="rfidCampo">RFID do Campo:</label>
-              <input type="text" id="rfidCampo" />
-            </div>
-            <div class="form-group">
-              <label for="matriculaComademat">Matrícula COMADEMAT:</label>
-              <input type="text" id="matriculaComademat" />
-            </div>
-            <div class="form-group">
-              <label for="rfidComademat">RFID COMADEMAT:</label>
-              <input type="text" id="rfidComademat" />
-            </div>
-            <div class="form-group">
-              <label for="matriculaCgadb">Matrícula CGADB:</label>
-              <input type="text" id="matriculaCgadb" />
-            </div>
-            <div class="form-group">
-              <label for="rfidCgadb">RFID CGADB:</label>
-              <input type="text" id="rfidCgadb" />
-            </div>
-          </div>-->
-      <br>
-          <h3>Contato</h3>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="celular">Celular:</label>
-              <input type="text" id="celular" placeholder="Obrigatório"/>
-            </div>
-            <div class="form-group">
-              <label for="fixo">Telefone Fixo:</label>
-              <input type="text" id="fixo" placeholder="Obrigatório" />
-            </div>
-            <div class="form-group full-width">
-              <label for="email">Email:</label>
-              <input type="email" id="email" placeholder="Caso tenha" />
-            </div>
-          </div>
-      
-          <h3>Filiação</h3>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="pai">Nome do Pai:</label>
-              <input type="text" id="pai" placeholder="Obrigatório, em caso de não cenhecimento desconsiderar" />
-            </div>
-            <div class="form-group">
-              <label for="mae">Nome da Mãe:</label>
-              <input type="text" id="mae" placeholder="Obrigatório, em caso de não cenhecimento desconsiderar" />
-            </div>
-          </div>
-      
-          <h3>Cônjuge</h3>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="conjuge">Nome do Cônjuge:</label>
-              <input type="text" id="conjuge" placeholder="Obrigatório caso tenha" />
-            </div>
-            <div class="form-group">
-              <label for="cpfConjuge">CPF do Cônjuge:</label>
-              <input type="number" id="cpfConjuge" style="padding: 10px; border-radius: 5px; border: 1px solid #ccc;" />
-            </div>
-            <div class="form-group full-width">
-              <label for="nascimentoConjuge">Nascimento do Cônjuge:</label>
-              <input type="date" id="nascimentoConjuge" />
-            </div>
-          </div>
-      
-          <button type="button" onclick="enviarWhatsApp()">Enviar via WhatsApp</button>
-        </form>
-      </div>
-
-  <script>
-    function enviarWhatsApp() {
-      const numeroDestino = "5565993630017"; // 🔁 Substitua aqui pelo seu número com DDI e DDD
-
-      const campos = {
-  "CPF": document.getElementById("cpf").value,
-  "Numero do RG": document.getElementById("rg").value,
-  "Tipo de Membro": document.getElementById("tipoMembro").value,
-  "Nome": document.getElementById("nome").value,
-  "Sobrenome": document.getElementById("sobrenome").value,
-  "Estado Civil": document.getElementById("estadoCivil").value,
-  "Data de Nascimento": document.getElementById("dataNascimento").value,
-  "Naturalidade": document.getElementById("naturalidade").value,
-  "Sexo": document.getElementById("sexo").value,
-  "Data Cadastro": document.getElementById("dataCadastro").value,
-
-  "CEP": document.getElementById("cep").value,
-  "Endereço": document.getElementById("endereco").value,
-  "Número": document.getElementById("numero").value,
-  "Bairro": document.getElementById("bairro").value,
-  "Município": document.getElementById("municipio").value,
-  "Complemento": document.getElementById("complemento").value,
-
-  "Situação Cadastral": document.getElementById("situacaoCadastral").value,
-  "Situação Ministerial": document.getElementById("situacaoMinisterial").value,
-  "Cargo": document.getElementById("cargo").value,
-  "Município de Conversão": document.getElementById("municipioConversao").value,
-  "Data da Conversão": document.getElementById("dataConversao").value,
-  "Município de Batismo nas Águas": document.getElementById("municipioBatismoAguas").value,
-  "Data do Batismo": document.getElementById("dataBatismo").value,
-  "Data do Batismo Esp. Santo": document.getElementById("dataBatismoEspSanto").value,
-  "Município do Batismo Esp. Santo": document.getElementById("municipioBatismoEspSanto").value,
- // "RFID do Campo": document.getElementById("rfidCampo").value,
-  //"Matrícula COMADEMAT": document.getElementById("matriculaComademat").value,
-  //"RFID COMADEMAT": document.getElementById("rfidComademat").value,
-  //"Matrícula CGADB": document.getElementById("matriculaCgadb").value,
-  //"RFID CGADB": document.getElementById("rfidCgadb").value,
-
-  "Celular": document.getElementById("celular").value,
-  "Telefone Fixo": document.getElementById("fixo").value,
-  "Email": document.getElementById("email").value,
-
-  "Nome do Pai": document.getElementById("pai").value,
-  "Nome da Mãe": document.getElementById("mae").value,
-
-  "Nome do Cônjuge": document.getElementById("conjuge").value,
-  "CPF do Cônjuge": document.getElementById("cpfConjuge").value,
-  "Nascimento do Cônjuge": document.getElementById("nascimentoConjuge").value,
-};
-
-
-      let mensagem = "*Cadastro de Membro*\n\n";
-      for (const campo in campos) {
-        mensagem += `*${campo}:* ${campos[campo]}\n`;
-      }
-
-      const link = `https://wa.me/${numeroDestino}?text=${encodeURIComponent(mensagem)}`;
-      window.open(link, "_blank");
-    }
-  </script>
+<main>
+<div class="brand"><img src="https://grcmlesydpcd.objectstorage.sa-saopaulo-1.oci.customer-oci.com/p/OQwcvnO-c63O08Gc2Kv4OTbJttj5ik60dguiDIyyQ0wuo5SWn-jHOLW9wNbylNqI/n/grcmlesydpcd/b/dtysppobjmntbkp01/o/media/doity/eventos/evento-214081-logo_organizador.jpeg" alt="Logo da igreja"></div>
+<div class="container">
+<header><h1 id="titulo">Cadastro de Membro</h1><p id="subtitulo">Preencha as informações para enviar à secretaria da igreja.</p></header>
+<form id="formulario">
+<fieldset>
+<legend>Tipo de ficha</legend>
+<div class="modes">
+<label class="mode"><input type="radio" name="tipoFicha" value="membro" checked><span><strong>Cadastro de membro</strong><small>Para quem já foi batizado nas águas.</small></span></label>
+<label class="mode"><input type="radio" name="tipoFicha" value="batismo"><span><strong>Inscrição para batismo nas águas</strong><small>Para quem vai se batizar.</small></span></label>
+</div>
+<p class="note">Os campos com * são obrigatórios.</p>
+</fieldset>
+<fieldset>
+<legend>Dados pessoais</legend>
+<div class="grid">
+<div class="field"><label for="categoria">Categoria <span class="required">*</span></label><select id="categoria" required><option value="">Selecione</option><option>Adulto</option><option>Jovem</option><option>Adolescente</option></select></div>
+<div class="field" id="grupoTipoMembro"><label for="tipoMembro">Tipo de membro <span class="required">*</span></label><select id="tipoMembro" required><option value="">Selecione</option><option>Membro</option><option>Obreiro</option><option>Cooperador</option><option>Diácono</option><option>Presbítero</option><option>Evangelista</option><option>Pastor</option><option>Outro</option></select></div>
+<div class="field"><label for="nome">Nome <span class="required">*</span></label><input id="nome" autocomplete="given-name" required></div>
+<div class="field"><label for="sobrenome">Sobrenome <span class="required">*</span></label><input id="sobrenome" autocomplete="family-name" required></div>
+<div class="field"><label for="cpf">CPF <span class="required" id="cpfObrigatorio">*</span></label><input id="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required></div>
+<div class="field" id="grupoRg"><label for="rg">Nº RG</label><input id="rg"></div>
+<div class="field"><label for="dataNascimento">Data de nascimento <span class="required">*</span></label><input type="date" id="dataNascimento" required></div>
+<div class="field"><label for="naturalidade">Naturalidade <span class="required" id="naturalObrigatorio">*</span></label><input id="naturalidade" required></div>
+<div class="field"><label for="sexo">Sexo <span class="required">*</span></label><select id="sexo" required><option value="">Selecione</option><option>Masculino</option><option>Feminino</option></select></div>
+<div class="field"><label for="estadoCivil">Estado civil <span class="required">*</span></label><select id="estadoCivil" required><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a)</option><option>Divorciado(a)</option><option>Viúvo(a)</option><option>Separado(a)</option><option>União estável</option></select><small id="notaEstadoCivil" class="note" hidden>Definido automaticamente como solteiro(a) pela categoria.</small></div>
+<div class="field full"><label for="dataCadastro">Data do cadastro</label><input type="date" id="dataCadastro"></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>Endereço</legend>
+<div class="grid">
+<div class="field"><label for="cep">CEP <span class="required" id="cepObrigatorio">*</span></label><input id="cep" inputmode="numeric" maxlength="9" autocomplete="postal-code" required></div>
+<div class="field"><label for="endereco">Endereço</label><input id="endereco" autocomplete="street-address"></div>
+<div class="field"><label for="numero">Nº</label><input id="numero"></div>
+<div class="field"><label for="bairro">Bairro <span class="required">*</span></label><input id="bairro" value="Pedra 90" required></div>
+<div class="field"><label for="municipio">Município <span class="required">*</span></label><input id="municipio" value="Cuiabá" required></div>
+<div class="field"><label for="complemento">Complemento</label><input id="complemento"></div>
+</div>
+</fieldset>
+<fieldset id="secaoMinisterial">
+<legend id="tituloMinisterial">Dados ministeriais</legend>
+<div id="avisoBatismo" class="notice" hidden>Na inscrição para batismo, os campos ministeriais e os dados de batismos anteriores não se aplicam. Informe apenas os dados de conversão, se souber.</div>
+<div class="grid">
+<div class="field apenas-membro"><label for="situacaoCadastral">Situação cadastral <span class="required">*</span></label><input id="situacaoCadastral" value="Ativo" required></div>
+<div class="field apenas-membro"><label for="situacaoMinisterial">Situação ministerial <span class="required">*</span></label><input id="situacaoMinisterial" required></div>
+<div class="field apenas-membro full"><label for="cargo">Cargo ministerial</label><input id="cargo"></div>
+<div class="field"><label for="municipioConversao">Município de conversão</label><input id="municipioConversao"></div>
+<div class="field"><label for="dataConversao">Data da conversão</label><input type="date" id="dataConversao"></div>
+<div class="field apenas-membro"><label for="municipioBatismoAguas">Município do batismo nas águas</label><input id="municipioBatismoAguas"></div>
+<div class="field apenas-membro"><label for="dataBatismo">Data do batismo nas águas</label><input type="date" id="dataBatismo"></div>
+<div class="field apenas-membro"><label for="dataBatismoEspSanto">Data do batismo no Espírito Santo</label><input type="date" id="dataBatismoEspSanto"></div>
+<div class="field apenas-membro"><label for="municipioBatismoEspSanto">Município do batismo no Espírito Santo</label><input id="municipioBatismoEspSanto"></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>Contato</legend>
+<div class="grid">
+<div class="field"><label for="celular">Celular / WhatsApp <span class="required">*</span></label><input type="tel" id="celular" autocomplete="tel" required></div>
+<div class="field apenas-membro"><label for="fixo">Telefone fixo</label><input type="tel" id="fixo"></div>
+<div class="field full"><label for="email">E-mail</label><input type="email" id="email" autocomplete="email"></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>Filiação</legend>
+<div class="grid">
+<div class="field"><label for="pai">Nome do pai</label><input id="pai" placeholder="Se souber"></div>
+<div class="field"><label for="mae">Nome da mãe</label><input id="mae" placeholder="Se souber"></div>
+</div>
+</fieldset>
+<fieldset id="secaoConjuge">
+<legend>Cônjuge</legend>
+<p id="avisoConjuge" class="notice">Disponível apenas para adultos casados ou em união estável.</p>
+<div id="camposConjuge" class="grid" hidden>
+<div class="field full"><label for="conjuge">Nome do cônjuge</label><input id="conjuge"></div>
+<div class="field"><label for="cpfConjuge">CPF do cônjuge</label><input id="cpfConjuge" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"></div>
+<div class="field"><label for="nascimentoConjuge">Nascimento do cônjuge</label><input type="date" id="nascimentoConjuge"></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>Foto 3×4</legend>
+<div class="photo-layout">
+ <div class="photo-preview"><span id="fotoVazia">Prévia<br>3×4</span><img id="fotoPreview" alt="Prévia da foto 3 por 4" hidden></div>
+ <div class="photo-controls">
+  <p class="photo-tip">Use um fundo claro e centralize o rosto. A imagem será recortada automaticamente na proporção 3×4.</p>
+  <label class="file-picker">Tirar foto com a câmera<input id="fotoCamera" type="file" accept="image/*" capture="user"></label>
+  <label class="file-picker">Escolher foto da galeria<input id="fotoGaleria" type="file" accept="image/*"></label>
+  <button type="button" class="secondary" id="removerFoto" hidden>Remover foto</button>
+  <p id="fotoStatus" class="photo-tip" role="status"></p>
+ </div>
+</div>
+</fieldset>
+<div class="actions">
+  <div class="grid">
+    <div class="field full"><label for="destino">Destino no WhatsApp</label><select id="destino"><option value="5565993630017">Secretaria — (65) 99363-0017</option><option value="contato">Escolher contato no WhatsApp</option><option value="outro">Informar outro número</option></select></div>
+    <div class="field full" id="grupoDestino" hidden><label for="outroDestino">Outro WhatsApp (com DDD)</label><input type="tel" id="outroDestino" inputmode="tel" placeholder="(65) 99999-9999" disabled></div>
+  </div>
+  <div id="avisoFoto" class="share-info" hidden>Para enviar ficha e foto juntas, use o compartilhamento do celular e escolha o WhatsApp e o destinatário. O compartilhamento não seleciona automaticamente o número acima; confirme o destinatário no WhatsApp. Se isso não funcionar, baixe a foto e anexe-a manualmente à mensagem da ficha.</div>
+  <button type="button" id="compartilharFoto" hidden>Compartilhar ficha e foto</button>
+  <button type="submit" id="enviarFicha">Enviar via WhatsApp</button>
+  <button type="button" class="secondary" id="baixarFoto" hidden>Baixar foto 3×4 para anexar</button>
+  <p id="status" role="status" class="status" hidden></p>
+</div>
+</form>
+</div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const formulario = $('formulario');
+const civil = $('estadoCivil');
+const tipo = () => formulario.querySelector('input[name="tipoFicha"]:checked').value;
+let civilAdulto = '';
+let categoriaAnterior = '';
+function alternarGrupo(grupo, habilitado) {
+  grupo.hidden = !habilitado;
+  grupo.querySelectorAll('input,select,textarea').forEach(campo => {
+    campo.disabled = !habilitado;
+  });
+}
+function atualizarFicha() {
+  const batismo = tipo() === 'batismo';
+  const categoria = $('categoria').value;
+  const jovem = categoria === 'Jovem' || categoria === 'Adolescente';
+  $('titulo').textContent = batismo ? 'Inscrição para Batismo nas Águas' : 'Cadastro de Membro';
+  $('subtitulo').textContent = batismo ? 'Ficha para candidatos ao batismo nas águas.' : 'Preencha as informações para enviar à secretaria da igreja.';
+  $('tituloMinisterial').textContent = batismo ? 'Dados de conversão' : 'Dados ministeriais';
+  $('avisoBatismo').hidden = !batismo;
+  document.querySelectorAll('.apenas-membro').forEach(g => alternarGrupo(g, !batismo));
+  alternarGrupo($('grupoTipoMembro'), !batismo);
+  alternarGrupo($('grupoRg'), !batismo);
+  for (const [campo, marcador] of [['cpf','cpfObrigatorio'],['naturalidade','naturalObrigatorio'],['cep','cepObrigatorio']]) {
+    $(campo).required = !batismo;
+    $(marcador).hidden = batismo;
+  }
+  if (jovem) {
+    if (categoriaAnterior !== 'Jovem' && categoriaAnterior !== 'Adolescente') civilAdulto = civil.value;
+    civil.value = 'Solteiro(a)';
+    civil.disabled = true;
+  } else {
+    civil.disabled = false;
+    if (categoriaAnterior === 'Jovem' || categoriaAnterior === 'Adolescente') civil.value = civilAdulto;
+  }
+  $('notaEstadoCivil').hidden = !jovem;
+  const temConjuge = categoria === 'Adulto' && ['Casado(a)','União estável'].includes(civil.value);
+  alternarGrupo($('camposConjuge'), temConjuge);
+  $('avisoConjuge').hidden = temConjuge;
+  if (!temConjuge) $('camposConjuge').querySelectorAll('input').forEach(c => c.value = '');
+  categoriaAnterior = categoria;
+}
+const hoje = new Date();
+$('dataCadastro').value = [hoje.getFullYear(), String(hoje.getMonth()+1).padStart(2,'0'), String(hoje.getDate()).padStart(2,'0')].join('-');
+$('dataNascimento').max = $('dataCadastro').value;
+formulario.querySelectorAll('input[name="tipoFicha"]').forEach(el=>el.addEventListener('change',atualizarFicha));
+$('categoria').addEventListener('change',atualizarFicha);
+civil.addEventListener('change',atualizarFicha);
+atualizarFicha();
+const grupos = [
+ ['Dados pessoais',[['Categoria','categoria'],['Tipo de Membro','tipoMembro'],['CPF','cpf'],['Número do RG','rg'],['Nome','nome'],['Sobrenome','sobrenome'],['Estado Civil','estadoCivil'],['Data de Nascimento','dataNascimento'],['Naturalidade','naturalidade'],['Sexo','sexo'],['Data do Cadastro','dataCadastro']]],
+ ['Endereço',[['CEP','cep'],['Endereço','endereco'],['Número','numero'],['Bairro','bairro'],['Município','municipio'],['Complemento','complemento']]],
+ ['Dados ministeriais',[['Situação Cadastral','situacaoCadastral'],['Situação Ministerial','situacaoMinisterial'],['Cargo','cargo'],['Município de Conversão','municipioConversao'],['Data da Conversão','dataConversao'],['Município do Batismo nas Águas','municipioBatismoAguas'],['Data do Batismo nas Águas','dataBatismo'],['Data do Batismo no Espírito Santo','dataBatismoEspSanto'],['Município do Batismo no Espírito Santo','municipioBatismoEspSanto']]],
+ ['Contato',[['Celular / WhatsApp','celular'],['Telefone Fixo','fixo'],['E-mail','email']]],
+ ['Filiação',[['Nome do Pai','pai'],['Nome da Mãe','mae']]],
+ ['Cônjuge',[['Nome do Cônjuge','conjuge'],['CPF do Cônjuge','cpfConjuge'],['Nascimento do Cônjuge','nascimentoConjuge']]]
+];
+function montarMensagem(){
+ const batismo = tipo() === 'batismo';
+ const partes = ['*'+(batismo?'Inscrição para Batismo nas Águas':'Cadastro de Membro')+'*'];
+ for(const [titulo, campos] of grupos){
+   const linhas = [];
+   for(const [rotulo,id] of campos){
+      const campo = $(id);
+      if(campo.disabled && id !== 'estadoCivil') continue;
+      let valor = campo.value.trim();
+      if(!valor) continue;
+      if(campo.type === 'date') valor = valor.split('-').reverse().join('/');
+      linhas.push('*'+rotulo+':* '+valor);
+   }
+   if(linhas.length) partes.push('*'+(batismo && titulo==='Dados ministeriais'?'Dados de conversão':titulo)+'*\n'+linhas.join('\n'));
+ }
+ return partes.join('\n\n');
+}
+let fotoArquivo = null, fotoUrl = null, fotoProcessando = false, versaoFoto = 0;
+function mostrarStatus(texto) {
+  $('status').textContent = texto;
+  $('status').hidden = !texto;
+}
+function atualizarBotoesFoto() {
+  const temFoto = !!fotoArquivo;
+  $('fotoVazia').hidden = temFoto;
+  $('fotoPreview').hidden = !temFoto;
+  $('removerFoto').hidden = !temFoto && !fotoProcessando;
+  $('baixarFoto').hidden = !temFoto;
+  const suporta = temFoto && typeof navigator.share === 'function' &&
+      typeof navigator.canShare === 'function' && navigator.canShare({files:[fotoArquivo]});
+  $('compartilharFoto').hidden = !suporta;
+  $('avisoFoto').hidden = !temFoto;
+  $('enviarFicha').textContent = temFoto ? 'Enviar texto da ficha pelo WhatsApp' : 'Enviar via WhatsApp';
+  $('enviarFicha').classList.toggle('secondary', !!suporta);
+  $('enviarFicha').disabled = fotoProcessando;
+  $('compartilharFoto').disabled = fotoProcessando;
+}
+function limparFoto(){
+  versaoFoto++;
+  if(fotoUrl) URL.revokeObjectURL(fotoUrl);
+  fotoArquivo = null; fotoUrl = null; fotoProcessando=false;
+  $('fotoPreview').removeAttribute('src');
+  $('fotoCamera').value=''; $('fotoGaleria').value='';
+  $('fotoStatus').textContent='';
+  atualizarBotoesFoto();
+}
+async function prepararFoto(input) {
+  const original = input.files[0];
+  if(!original) return;
+  const versao = ++versaoFoto;
+  fotoProcessando = true;
+  $('fotoStatus').textContent='Preparando a foto 3×4...';
+  atualizarBotoesFoto();
+  const url = URL.createObjectURL(original);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = 600; canvas.height = 800;
+    const escala = Math.max(canvas.width/img.naturalWidth,canvas.height/img.naturalHeight);
+    const w = img.naturalWidth*escala, h = img.naturalHeight*escala;
+    canvas.getContext('2d').drawImage(img,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
+    const blob = await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.9));
+    if(!blob) throw new Error('Foto inválida');
+    if(versao !== versaoFoto) return;
+    if(fotoUrl) URL.revokeObjectURL(fotoUrl);
+    fotoArquivo = new File([blob],'foto-3x4.jpg',{type:'image/jpeg'});
+    fotoUrl = URL.createObjectURL(fotoArquivo);
+    $('fotoPreview').src = fotoUrl;
+    $('fotoStatus').textContent = 'Foto preparada. Confira o enquadramento antes de enviar.';
+  } catch(e) {
+    if(versao===versaoFoto) $('fotoStatus').textContent='Não foi possível preparar a foto. Tente novamente ou escolha outra imagem.';
+  } finally {
+    URL.revokeObjectURL(url);
+    if(versao===versaoFoto){fotoProcessando=false; atualizarBotoesFoto();}
+  }
+}
+$('fotoCamera').addEventListener('change',e=>prepararFoto(e.target));
+$('fotoGaleria').addEventListener('change',e=>prepararFoto(e.target));
+$('removerFoto').addEventListener('click',limparFoto);
+$('baixarFoto').addEventListener('click',()=>{
+  if(!fotoUrl) return;
+  const a=document.createElement('a'); a.href=fotoUrl; a.download='foto-3x4.jpg';
+  document.body.appendChild(a); a.click(); a.remove();
+});
+$('destino').addEventListener('change',()=>{
+  const outro = $('destino').value === 'outro';
+  alternarGrupo($('grupoDestino'),outro);
+  $('outroDestino').required=outro;
+  $('outroDestino').setCustomValidity('');
+});
+$('outroDestino').addEventListener('input',()=> $('outroDestino').setCustomValidity(''));
+function numeroDestino(){
+  const modo = $('destino').value;
+  if(modo !== 'outro') return modo === 'contato'?'':modo;
+  let n = $('outroDestino').value.replace(/\D/g,'');
+  if(n.length===10 || n.length===11) n='55'+n;
+  if(n.length<11 || n.length>15){
+    $('outroDestino').setCustomValidity('Informe um número válido, com DDD e código do país se for estrangeiro.');
+    return null;
+  }
+  $('outroDestino').setCustomValidity('');
+  return n;
+}
+function validarFicha(){
+  atualizarFicha();
+  mostrarStatus('');
+  if(fotoProcessando) { mostrarStatus('Aguarde o processamento da foto.'); return false; }
+  numeroDestino();
+  return formulario.reportValidity();
+}
+$('compartilharFoto').addEventListener('click',async()=>{
+  if(!validarFicha() || !fotoArquivo) return;
+  const texto=montarMensagem();
+  if(typeof navigator.share!=='function'||!navigator.canShare({files:[fotoArquivo]})){
+    mostrarStatus('Compartilhamento indisponível. Baixe a foto e anexe-a à conversa.');return;
+  }
+  try {
+    await navigator.share({files:[fotoArquivo],text:texto});
+    mostrarStatus('Compartilhamento solicitado. Confirme o envio no WhatsApp.');
+  } catch(e) {
+    if(e.name!=='AbortError') mostrarStatus('Não foi possível compartilhar. Baixe a foto e anexe-a manualmente.');
+  }
+});
+atualizarBotoesFoto();
+formulario.addEventListener('submit', e=>{
+ e.preventDefault();
+ if(!validarFicha()) return;
+ const numero=numeroDestino();
+ if(numero===null) return;
+ const link='https://wa.me/'+numero+'?text='+encodeURIComponent(montarMensagem());
+ window.open(link,'_blank','noopener,noreferrer');
+ if(fotoArquivo) mostrarStatus('A mensagem contém o texto. Baixe a foto e anexe-a no WhatsApp, se ainda não compartilhou a imagem.');
+});
+</script>
 </body>
 </html>
