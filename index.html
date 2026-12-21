@@ -10,13 +10,13 @@
 main{max-width:920px;margin:28px auto;padding:0 16px 40px}.brand{display:flex;justify-content:center;align-items:center;margin:0 auto 18px}.brand img{max-height:110px;max-width:100%;object-fit:contain}
 .container{background:#fff;border:1px solid #dce5df;border-radius:16px;box-shadow:0 8px 30px #162b2110;overflow:hidden}
 header{background:#176c52;color:#fff;padding:26px 30px}h1{font-size:clamp(23px,4vw,32px);margin:0;line-height:1.2}header p{margin:8px 0 0;color:#e1f3e8;font-size:14px}
-form{padding:26px 30px}fieldset{border:0;margin:0;padding:0;min-width:0}fieldset+fieldset{margin-top:28px;padding-top:24px;border-top:1px solid #e0e8e2}legend{padding:0;color:#176c52;font-size:19px;font-weight:700}fieldset+fieldset legend{float:left;width:100%;margin-bottom:17px}fieldset+fieldset legend+*{clear:both}
+form{padding:26px 30px;display:flex;flex-direction:column;gap:26px}fieldset{border:0;margin:0;padding:0;min-width:0;min-inline-size:0}legend{display:block;width:100%;padding:0 0 10px;margin:0 0 14px;border-bottom:1px solid #e0e8e2;color:#176c52;font-size:19px;font-weight:700;line-height:1.3}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;min-width:0;gap:6px}.full{grid-column:1/-1}
 label{font-size:14px;font-weight:600}input:not([type=radio]),select{width:100%;min-height:44px;border:1px solid #c5d2cb;border-radius:8px;font:inherit;color:inherit;padding:10px 12px;background:#fff}input:focus,select:focus{outline:3px solid #b2e0c6;outline-offset:1px;border-color:#176c52}input:disabled,select:disabled{background:#f0f2f1;color:#7c8780;cursor:not-allowed}
-.required{color:#a33d3d}.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.mode{position:relative;border:1px solid #c4d5ca;padding:16px;display:flex;align-items:flex-start;gap:9px;border-radius:10px;cursor:pointer;background:#fff}.mode:has(input:checked){border:2px solid #176c52;background:#e9f6ee;padding:15px}.mode input{accent-color:#176c52;margin:4px 0 0;flex-shrink:0}.mode strong{display:block;font-size:15px}.mode small{display:block;font-weight:400;color:#51645a;margin-top:3px}
+.required{color:#a33d3d}.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:0}.mode{position:relative;border:1px solid #c4d5ca;padding:16px;display:flex;align-items:flex-start;gap:9px;border-radius:10px;cursor:pointer;background:#fff}.mode:has(input:checked){border:2px solid #176c52;background:#e9f6ee;padding:15px}.mode input{accent-color:#176c52;margin:4px 0 0;flex-shrink:0}.mode strong{display:block;font-size:15px}.mode small{display:block;font-weight:400;color:#51645a;margin-top:3px}
 .note{font-size:13px;color:#51645a;margin:10px 0 0}.notice{padding:12px 14px;background:#edf4ef;border-left:3px solid #65a980;border-radius:6px;color:#355747;margin:0 0 15px;font-size:14px}
-[hidden]{display:none!important}.actions{border-top:1px solid #e0e8e2;margin-top:30px;padding-top:20px}button{width:100%;border:0;background:#176c52;color:white;font:inherit;font-weight:700;padding:15px;border-radius:9px;cursor:pointer}button:hover{background:#11503d}.secondary{background:#fff;color:#176c52;border:1px solid #9cbca9}.secondary:hover{background:#e9f6ee}.photo-layout{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start}.photo-preview{width:120px;aspect-ratio:3/4;background:#eef2ef;border:1px dashed #a9beaf;border-radius:8px;display:grid;place-items:center;color:#65736a;text-align:center;font-size:13px;overflow:hidden}.photo-preview img{width:100%;height:100%;object-fit:cover}.photo-controls{display:flex;flex-direction:column;gap:10px}.file-picker{display:block;padding:11px 12px;border:1px solid #96bca4;border-radius:8px;color:#176c52;cursor:pointer;text-align:center;background:#f1faf4}.file-picker:hover{background:#e0f1e5}.file-picker input{position:absolute;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;opacity:0}.file-picker:focus-within{outline:3px solid #b2e0c6}.photo-controls button{padding:10px;font-weight:600}.actions .grid{margin-bottom:16px}.actions button+button{margin-top:10px}.actions button:disabled{opacity:.55;cursor:not-allowed}.photo-tip{font-size:13px;color:#51645a;margin:0}.share-info{padding:12px 14px;background:#edf4ef;border-radius:8px;margin:12px 0;font-size:13px;color:#355747}@media(max-width:380px){.photo-layout{grid-template-columns:1fr}}button:focus-visible{outline:3px solid #83c6a4;outline-offset:3px}.status{margin:12px 0 0;font-size:14px;color:#a33d3d}
-@media(max-width:650px){main{margin:14px auto;padding:0 12px 26px}.brand img{max-height:82px}header,form{padding:20px 16px}.grid,.modes{grid-template-columns:1fr}.full{grid-column:auto}fieldset+fieldset{margin-top:23px;padding-top:20px}}
+[hidden]{display:none!important}.actions{border-top:1px solid #e0e8e2;margin-top:0;padding-top:20px}button{width:100%;border:0;background:#176c52;color:white;font:inherit;font-weight:700;padding:15px;border-radius:9px;cursor:pointer}button:hover{background:#11503d}.secondary{background:#fff;color:#176c52;border:1px solid #9cbca9}.secondary:hover{background:#e9f6ee}.photo-layout{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start}.photo-preview{width:120px;aspect-ratio:3/4;background:#eef2ef;border:1px dashed #a9beaf;border-radius:8px;display:grid;place-items:center;color:#65736a;text-align:center;font-size:13px;overflow:hidden}.photo-preview img{width:100%;height:100%;object-fit:cover}.photo-controls{display:flex;flex-direction:column;gap:10px}.file-picker{display:block;padding:11px 12px;border:1px solid #96bca4;border-radius:8px;color:#176c52;cursor:pointer;text-align:center;background:#f1faf4}.file-picker:hover{background:#e0f1e5}.file-picker input{position:absolute;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;opacity:0}.file-picker:focus-within{outline:3px solid #b2e0c6}.photo-controls button{padding:10px;font-weight:600}.actions .grid{margin-bottom:16px}.actions button+button{margin-top:10px}.actions button:disabled{opacity:.55;cursor:not-allowed}.photo-tip{font-size:13px;color:#51645a;margin:0}.share-info{padding:12px 14px;background:#edf4ef;border-radius:8px;margin:12px 0;font-size:13px;color:#355747}@media(max-width:380px){.photo-layout{grid-template-columns:1fr}}button:focus-visible{outline:3px solid #83c6a4;outline-offset:3px}.status{margin:12px 0 0;font-size:14px;color:#a33d3d}
+@media(max-width:650px){main{margin:14px auto;padding:0 12px 26px}.brand img{max-height:82px}header,form{padding:20px 16px}.grid,.modes{grid-template-columns:1fr}.full{grid-column:auto}form{gap:22px}}
 </style>
 </head>
 <body>
@@ -61,8 +61,7 @@ label{font-size:14px;font-weight:600}input:not([type=radio]),select{width:100%;m
 </div>
 </fieldset>
 <fieldset id="secaoMinisterial">
-<legend id="tituloMinisterial">Dados ministeriais</legend>
-<div id="avisoBatismo" class="notice" hidden>Na inscrição para batismo, os campos ministeriais e os dados de batismos anteriores não se aplicam. Informe apenas os dados de conversão, se souber.</div>
+<legend>Dados ministeriais</legend>
 <div class="grid">
 <div class="field apenas-membro"><label for="situacaoCadastral">Situação cadastral <span class="required">*</span></label><input id="situacaoCadastral" value="Ativo" required></div>
 <div class="field apenas-membro"><label for="situacaoMinisterial">Situação ministerial <span class="required">*</span></label><input id="situacaoMinisterial" required></div>
@@ -90,9 +89,8 @@ label{font-size:14px;font-weight:600}input:not([type=radio]),select{width:100%;m
 <div class="field"><label for="mae">Nome da mãe</label><input id="mae" placeholder="Se souber"></div>
 </div>
 </fieldset>
-<fieldset id="secaoConjuge">
+<fieldset id="secaoConjuge" hidden>
 <legend>Cônjuge</legend>
-<p id="avisoConjuge" class="notice">Disponível apenas para adultos casados ou em união estável.</p>
 <div id="camposConjuge" class="grid" hidden>
 <div class="field full"><label for="conjuge">Nome do cônjuge</label><input id="conjuge"></div>
 <div class="field"><label for="cpfConjuge">CPF do cônjuge</label><input id="cpfConjuge" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"></div>
@@ -145,9 +143,8 @@ function atualizarFicha() {
   const jovem = categoria === 'Jovem' || categoria === 'Adolescente';
   $('titulo').textContent = batismo ? 'Inscrição para Batismo nas Águas' : 'Cadastro de Membro';
   $('subtitulo').textContent = batismo ? 'Ficha para candidatos ao batismo nas águas.' : 'Preencha as informações para enviar à secretaria da igreja.';
-  $('tituloMinisterial').textContent = batismo ? 'Dados de conversão' : 'Dados ministeriais';
-  $('avisoBatismo').hidden = !batismo;
   document.querySelectorAll('.apenas-membro').forEach(g => alternarGrupo(g, !batismo));
+  alternarGrupo($('secaoMinisterial'), !batismo);
   alternarGrupo($('grupoTipoMembro'), !batismo);
   alternarGrupo($('grupoRg'), !batismo);
   for (const [campo, marcador] of [['cpf','cpfObrigatorio'],['naturalidade','naturalObrigatorio'],['cep','cepObrigatorio']]) {
@@ -164,8 +161,8 @@ function atualizarFicha() {
   }
   $('notaEstadoCivil').hidden = !jovem;
   const temConjuge = categoria === 'Adulto' && ['Casado(a)','União estável'].includes(civil.value);
+  alternarGrupo($('secaoConjuge'), temConjuge);
   alternarGrupo($('camposConjuge'), temConjuge);
-  $('avisoConjuge').hidden = temConjuge;
   if (!temConjuge) $('camposConjuge').querySelectorAll('input').forEach(c => c.value = '');
   categoriaAnterior = categoria;
 }
