@@ -21,7 +21,7 @@ function cpfValido(c) {
  }return true;
 }
 function gerar(d) {
- if(norm(d.tipo)!=='batismo')throw Error('O modelo atual é exclusivo de inscrições para batismo nas águas.');
+ if(!['batismo','membro'].includes(norm(d.tipo)))throw Error('Informe uma ficha de batismo ou de membro.');
  if(norm(d.sexo)!=='masculino'||!['solteiro(a)','solteiro'].includes(norm(d.civil)))throw Error('O modelo atual tem coordenadas somente para Masculino e Solteiro(a). A ficha pode ser enviada normalmente; outros perfis precisam de coordenadas próprias.');
  if(norm(d.municipio)!=='cuiaba')throw Error('As posições de seleção de município fornecidas foram para Cuiabá. Envie a ficha normalmente; outro município precisa de conferência das coordenadas.');
  const cpf=digitos(d.cpf), cep=digitos(d.cep), nasc=dataBR(d.nascimento);
@@ -33,8 +33,14 @@ function gerar(d) {
  if(!nome||!sobrenome)throw Error('Preencha nome e sobrenome.');
  if(norm(nome).endsWith(' '+norm(sobrenome)))nome=nome.slice(0,nome.length-sobrenome.length).trim();
  const valores={CPF:cpf,NOME:nome,SOBRENOME:sobrenome,NASC_DIGITOS:digitos(nasc),NASC_FORMATADA:nasc,CEP:cep,MUNICIPIO:ascii(d.municipio),NATURALIDADE:ascii(d.naturalidade),CELULAR:digitos(d.celular),EMAIL:d.email,PAI:d.pai,MAE:d.mae};
- const codigo=MODELO.replace(/__([A-Z_]+)__/g,(_,k)=>literal(valores[k]));
- const arquivo='cadastro_'+norm(nome+'_'+sobrenome).replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,65)+'.py';
+ let modelo=MODELO;
+ if(norm(d.tipo)==='membro'){
+  modelo=modelo.replace(/# onde sera o batismo nas aguas dados ministeriais[\s\S]*?(?=# scroll down para cima)/,'');
+  modelo=modelo.replace(/pa\.click\(x=327, y=872\)\npa\.write\('null'\)\n/,'');
+  modelo=modelo.replace(/pa\.click\(x=1535, y=332\)\s*$/,'# Preencha os demais dados e salve manualmente.\n');
+ }
+ const codigo=modelo.replace(/__([A-Z_]+)__/g,(_,k)=>literal(valores[k]));
+ const arquivo='cadastro_'+norm(d.tipo)+'_'+norm(nome+'_'+sobrenome).replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,65)+'.py';
  return {codigo,arquivo};
 }
 function lerFicha(s) {
@@ -48,7 +54,7 @@ function lerFicha(s) {
   const k=mapa[norm(l.slice(0,p))];
   if(k){if(k==='cpf'&&d.cpf)throw Error('Cole uma ficha de cada vez.');d[k]=l.slice(p+1).trim();}
  }
- if(fichas!==1)throw Error('Cole uma ficha completa de batismo recebida pelo WhatsApp, uma de cada vez.');
+ if(fichas!==1)throw Error('Cole uma ficha completa de batismo ou de membro recebida pelo WhatsApp, uma de cada vez.');
  return d;
 }
 function baixar(result){
