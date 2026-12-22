@@ -22,7 +22,7 @@ function cpfValido(c) {
 }
 function gerar(d) {
  if(!['batismo','membro'].includes(norm(d.tipo)))throw Error('Informe uma ficha de batismo ou de membro.');
- if(norm(d.sexo)!=='masculino'||!['solteiro(a)','solteiro'].includes(norm(d.civil)))throw Error('O modelo atual tem coordenadas somente para Masculino e Solteiro(a). A ficha pode ser enviada normalmente; outros perfis precisam de coordenadas próprias.');
+ if(norm(d.tipo)==='batismo'&&(norm(d.sexo)!=='masculino'||!['solteiro(a)','solteiro'].includes(norm(d.civil))))throw Error('O modelo atual tem coordenadas somente para Masculino e Solteiro(a). A ficha pode ser enviada normalmente; outros perfis precisam de coordenadas próprias.');
  if(norm(d.municipio)!=='cuiaba')throw Error('As posições de seleção de município fornecidas foram para Cuiabá. Envie a ficha normalmente; outro município precisa de conferência das coordenadas.');
  const cpf=digitos(d.cpf), cep=digitos(d.cep), nasc=dataBR(d.nascimento);
  if(!cpfValido(cpf))throw Error('Informe um CPF válido para gerar o Python.');
@@ -35,6 +35,8 @@ function gerar(d) {
  const valores={CPF:cpf,NOME:nome,SOBRENOME:sobrenome,NASC_DIGITOS:digitos(nasc),NASC_FORMATADA:nasc,CEP:cep,MUNICIPIO:ascii(d.municipio),NATURALIDADE:ascii(d.naturalidade),CELULAR:digitos(d.celular),EMAIL:d.email,PAI:d.pai,MAE:d.mae};
  let modelo=MODELO;
  if(norm(d.tipo)==='membro'){
+  modelo=modelo.replace(/# Estado civil[\s\S]*?(?=# Data de nascimento)/,'');
+  modelo=modelo.replace(/# Sexo[\s\S]*?(?=#scroll down)/,'');
   modelo=modelo.replace(/# onde sera o batismo nas aguas dados ministeriais[\s\S]*?(?=# scroll down para cima)/,'');
   modelo=modelo.replace(/pa\.click\(x=327, y=872\)\npa\.write\('null'\)\n/,'');
   modelo=modelo.replace(/pa\.click\(x=1535, y=332\)\s*$/,'# Preencha os demais dados e salve manualmente.\n');
