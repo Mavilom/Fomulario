@@ -119,11 +119,18 @@ label{font-size:14px;font-weight:600}input:not([type=radio]),select{width:100%;m
   <button type="button" id="compartilharFoto" hidden>Compartilhar ficha e foto</button>
   <button type="submit" id="enviarFicha">Enviar via WhatsApp</button>
   <button type="button" class="secondary" id="baixarFoto" hidden>Baixar foto 3×4 para anexar</button>
+  <div id="painelPython" hidden>
+    <button type="button" class="secondary" id="compartilharPython">Compartilhar ficha e arquivo Python</button>
+    <button type="button" class="secondary" id="baixarPython" hidden>Baixar arquivo Python (.py)</button>
+    <p class="photo-tip">O arquivo é gerado no seu dispositivo. Para enviar à secretaria, escolha o WhatsApp e confirme o destinatário; o envio por link não anexa arquivos automaticamente.</p>
+    <p id="statusPython" class="photo-tip" role="status" aria-live="polite"></p>
+  </div>
   <p id="status" role="status" class="status" hidden></p>
 </div>
 </form>
 </div>
 </main>
+<script src="cadastro-python.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const formulario = $('formulario');
@@ -139,6 +146,7 @@ function alternarGrupo(grupo, habilitado) {
 }
 function atualizarFicha() {
   const batismo = tipo() === 'batismo';
+  $('painelPython').hidden = !batismo;
   const categoria = $('categoria').value;
   const jovem = categoria === 'Jovem' || categoria === 'Adolescente';
   $('titulo').textContent = batismo ? 'Inscrição para Batismo nas Águas' : 'Cadastro de Membro';
@@ -296,6 +304,7 @@ function validarFicha(){
 $('compartilharFoto').addEventListener('click',async()=>{
   if(!validarFicha() || !fotoArquivo) return;
   const texto=montarMensagem();
+  gerarPythonDaFicha();
   if(typeof navigator.share!=='function'||!navigator.canShare({files:[fotoArquivo]})){
     mostrarStatus('Compartilhamento indisponível. Baixe a foto e anexe-a à conversa.');return;
   }
@@ -306,12 +315,63 @@ $('compartilharFoto').addEventListener('click',async()=>{
     if(e.name!=='AbortError') mostrarStatus('Não foi possível compartilhar. Baixe a foto e anexe-a manualmente.');
   }
 });
+
+// A ficha normal continua funcionando independentemente do gerador.
+let resultadoPython=null;
+function gerarPythonDaFicha(){
+  resultadoPython=null;
+  $('baixarPython').hidden=true;
+  $('statusPython').textContent='';
+  if(tipo()!=='batismo')return null;
+  try{
+    if(!window.CadastroPython)throw Error('Gerador temporariamente indisponível.');
+    resultadoPython=CadastroPython.gerar(CadastroPython.lerFicha(montarMensagem()));
+    $('baixarPython').hidden=false;
+    $('statusPython').textContent='Arquivo Python gerado. Baixe ou compartilhe com a secretaria.';
+    return resultadoPython;
+  }catch(e){
+    $('statusPython').textContent=e.message+' O envio normal da ficha continua disponível.';
+    return null;
+  }
+}
+formulario.addEventListener('input',()=>{
+  resultadoPython=null;
+  $('baixarPython').hidden=true;
+  $('statusPython').textContent='';
+});
+formulario.addEventListener('change',()=>{
+  resultadoPython=null;
+  $('baixarPython').hidden=true;
+  $('statusPython').textContent='';
+});
+$('baixarPython').addEventListener('click',()=>{
+  if(!validarFicha())return;
+  const r=gerarPythonDaFicha();if(r)CadastroPython.baixar(r);
+});
+$('compartilharPython').addEventListener('click',async()=>{
+  if(!validarFicha())return;
+  const r=gerarPythonDaFicha();if(!r)return;
+  const arquivo=new File([r.codigo],r.arquivo,{type:'text/plain'});
+  const arquivos=fotoArquivo?[arquivo,fotoArquivo]:[arquivo];
+  try{
+    if(typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:arquivos})){
+      await navigator.share({files:arquivos,text:montarMensagem()});
+      $('statusPython').textContent='Compartilhamento solicitado. Confirme o destinatário e o envio no WhatsApp.';
+      return;
+    }
+    $('statusPython').textContent='Este dispositivo não permite compartilhar o arquivo Python diretamente. Use Baixar arquivo Python e anexe ao WhatsApp, ou envie a ficha normalmente.';
+  }catch(e){
+    if(e.name!=='AbortError')$('statusPython').textContent='Não foi possível compartilhar. Use Baixar arquivo Python ou envie a ficha normalmente.';
+  }
+});
+
 atualizarBotoesFoto();
 formulario.addEventListener('submit', e=>{
  e.preventDefault();
  if(!validarFicha()) return;
  const numero=numeroDestino();
  if(numero===null) return;
+ gerarPythonDaFicha();
  const link='https://wa.me/'+numero+'?text='+encodeURIComponent(montarMensagem());
  window.open(link,'_blank','noopener,noreferrer');
  if(fotoArquivo) mostrarStatus('A mensagem contém o texto. Baixe a foto e anexe-a no WhatsApp, se ainda não compartilhou a imagem.');
