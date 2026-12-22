@@ -154,7 +154,7 @@ function atualizarFicha() {
   document.querySelectorAll('.apenas-membro').forEach(g => alternarGrupo(g, !batismo));
   alternarGrupo($('secaoMinisterial'), !batismo);
   alternarGrupo($('grupoTipoMembro'), !batismo);
-  alternarGrupo($('grupoRg'), !batismo);
+  alternarGrupo($('grupoRg'), true);
   for (const [campo, marcador] of [['cpf','cpfObrigatorio'],['naturalidade','naturalObrigatorio'],['cep','cepObrigatorio']]) {
     $(campo).required = !batismo;
     $(marcador).hidden = batismo;
